@@ -1,0 +1,25 @@
+# WORKFLOW 11 - Upload build artifacts (intermediate)
+# Purpose: save files produced by a run so you can download them later.
+
+name: 11 Upload Artifact
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create a sample report file
+        run: |
+          mkdir -p output                          # Make an output folder
+          echo "Build at $(date)" > output/report.txt   # Write a file into it
+
+      - name: Upload the output folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-report          # Artifact name shown in the UI
+          path: output/               # What to upload
+          retention-days: 7           # Auto-delete after 7 days
+          if-no-files-found: error    # Fail if the folder is empty
